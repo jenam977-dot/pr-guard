@@ -1,0 +1,15 @@
+# Deliberately vulnerable example: PR Guard should flag PG001, PG004,
+# PG005, PG006 and PG009 here. Do not copy this into a real repo.
+name: Label PR
+on: pull_request_target
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: some-org/labeler@main
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - run: echo "PR title is ${{ github.event.pull_request.title }}"
