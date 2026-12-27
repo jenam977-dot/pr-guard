@@ -16,8 +16,8 @@ Zero dependencies. Python 3.10+. No token needed.
 ## Install
 
 ```bash
-pipx install git+https://github.com/jenam977-dot/pr-guard.git
-pipx install actions-pr-guard
+pip install actions-pr-guard
+# or without a permanent install: pipx run --spec actions-pr-guard pr-guard --help
 ```
 
 ## Scan a repo
@@ -90,7 +90,7 @@ pr-guard dup owner/repo --title "Fix separatorcase duplicating a trailing separa
 Use it as a gate in your own CI:
 
 ```yaml
-- run: pipx run --spec git+https://github.com/jenam977-dot/pr-guard.git pr-guard scan . --strict
+- run: pipx run --spec actions-pr-guard pr-guard scan . --strict
 ```
 
 PR Guard scans its own workflows in CI (dogfooding).
@@ -104,6 +104,20 @@ fast and runnable anywhere, at the cost of not understanding exotic YAML
 proof of safety. The duplicate check compares your planned title against
 open PR titles via the public GitHub API (token overlap + string
 similarity); it never prints your token.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include a minimal reproduction
+(input file or scenario) for bugs, and a failing test for behaviour changes.
+
+```bash
+pip install -e . pytest
+python -m pytest -q
+```
+
+Keep changes small and deterministic: no network calls in tests, no new
+runtime dependencies without discussion, and never print secret values in
+reports or test output.
 
 ## License
 
