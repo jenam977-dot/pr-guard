@@ -1,0 +1,46 @@
+name: PR Guard
+description: Scan GitHub Actions workflows for PR/CI security risks that leak secrets.
+author: Manas Jena
+branding:
+  icon: shield
+  color: blue
+inputs:
+  path:
+    description: Repo directory or workflow file to scan
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail the job if any finding is at least this severe: low, medium, high or critical"
+    required: false
+    default: "high"
+  format:
+    description: "Report format: table, json or markdown"
+    required: false
+    default: "table"
+  version:
+    description: actions-pr-guard version to install from PyPI (empty = latest)
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install PR Guard
+      shell: bash
+      env:
+        PR_GUARD_VERSION: ${{ inputs.version }}
+      run: |
+        if [ -n "$PR_GUARD_VERSION" ]; then
+          pip install "actions-pr-guard==$PR_GUARD_VERSION"
+        else
+          pip install actions-pr-guard
+        fi
+    - name: Scan workflows
+      shell: bash
+      env:
+        PR_GUARD_PATH: ${{ inputs.path }}
+        PR_GUARD_FAIL_ON: ${{ inputs.fail-on }}
+        PR_GUARD_FORMAT: ${{ inputs.format }}
+      run: pr-guard scan "$PR_GUARD_PATH" --fail-on "$PR_GUARD_FAIL_ON" --format "$PR_GUARD_FORMAT"

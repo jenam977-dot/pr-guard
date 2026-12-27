@@ -87,7 +87,16 @@ pr-guard dup owner/repo --title "Fix separatorcase duplicating a trailing separa
 | 1 | Finding at/above `--fail-on` severity (default `high`; `--strict` = medium), or likely duplicate found |
 | 2 | Usage or runtime error (path not found, API rate limit, ...) |
 
-Use it as a gate in your own CI:
+Use it as a gate in your own CI — as a GitHub Action:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: jenam977-dot/pr-guard@v0.2.0
+  with:
+    fail-on: medium   # low | medium | high (default) | critical
+```
+
+Or directly:
 
 ```yaml
 - run: pipx run --spec actions-pr-guard pr-guard scan . --strict
