@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pr-guard"
+name = "actions-pr-guard"
 version = "0.1.0"
 description = "Scan GitHub Actions workflows for PR/CI security risks: secret exposure, script injection, unpinned actions, duplicate PRs"
 readme = "README.md"

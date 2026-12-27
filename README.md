@@ -17,7 +17,7 @@ Zero dependencies. Python 3.10+. No token needed.
 
 ```bash
 pipx install git+https://github.com/jenam977-dot/pr-guard.git
-# PyPI release prepared: pip install pr-guard
+pipx install actions-pr-guard
 ```
 
 ## Scan a repo
